@@ -76,7 +76,7 @@ def test_leetspeak_does_not_fool_it():
 
 def test_explains_problems():
     problems = " ".join(evaluate("Anita2003!").problems)
-    assert "date" in problems and "court" in problems
+    assert "date" in problems and "Longueur insuffisante" in problems
 
 
 def test_human_duration():

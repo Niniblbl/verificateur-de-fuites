@@ -161,18 +161,18 @@ def evaluate(password: str) -> Strength:
 
     problems = []
     if len(password) < 12:
-        problems.append(f"Trop court ({len(password)} caractères) : vise au moins 12, ou une phrase de passe.")
+        problems.append(f"Longueur insuffisante ({len(password)} caractères) : 12 caractères minimum recommandés.")
     kinds = {p.kind for p in pieces}
     if "mot de passe courant" in kinds:
-        problems.append("Contient un mot de passe parmi les plus utilisés au monde.")
+        problems.append("Contient un mot de passe figurant parmi les plus utilisés.")
     if "mot du dictionnaire" in kinds:
-        problems.append("Contient un mot courant : les attaquants testent les dictionnaires en premier.")
+        problems.append("Contient un mot du dictionnaire, testé en priorité lors des attaques.")
     if "suite de clavier" in kinds or "suite" in kinds:
-        problems.append("Contient une suite (clavier, alphabet ou chiffres) facile à deviner.")
+        problems.append("Contient une suite prévisible (clavier, alphabet ou chiffres).")
     if "date" in kinds:
-        problems.append("Contient une date ou une année : souvent une date de naissance, facile à trouver.")
+        problems.append("Contient une date ou une année, souvent liée à une information personnelle.")
     if "répétition" in kinds:
-        problems.append("Contient une répétition (aaa, 1212…).")
+        problems.append("Contient une répétition de caractères.")
     if re.search(r"[A-Z]", password[:1]) and re.search(r"[\d!?.]+$", password) and score < 3:
-        problems.append("Schéma très classique : majuscule au début, chiffres ou symbole à la fin.")
+        problems.append("Suit un schéma courant : majuscule initiale, chiffres ou symbole en fin de mot de passe.")
     return Strength(len(password), guesses, score, pieces, problems)

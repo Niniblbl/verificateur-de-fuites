@@ -53,16 +53,23 @@ Compter les majuscules, les chiffres et les symboles ne marche pas : `Azerty123!
 Il estime ensuite le nombre d'essais nécessaires et le traduit en durée selon 4 situations : un site qui bloque après quelques essais, un site sans protection, une base volée bien protégée (bcrypt) et une base volée mal protégée (MD5 ou SHA-1, avec une carte graphique). Les remplacements du type `a → @` ou `o → 0` sont reconnus : ils n'apportent presque rien.
 
 ```
-Solidité : faible (environ 10^7 essais pour le deviner)
-  - Trop court (9 caractères) : vise au moins 12, ou une phrase de passe.
-  - Contient un mot courant : les attaquants testent les dictionnaires en premier.
-  - Contient une date ou une année : souvent une date de naissance, facile à trouver.
+  Niveau de sécurité        FAIBLE  (score 1/4)
+  Longueur                  9 caractères
+  Essais nécessaires        ≈ 1,6 × 10^7
+  Fuites connues            aucune occurrence connue
 
-Temps pour le casser (en moyenne) :
-  en ligne, site protégé                     90 ans
-  en ligne, sans protection                  9 jours
-  hors ligne, hachage lent (bcrypt)          13 minutes
-  hors ligne, hachage rapide (MD5, SHA-1)    instantané
+  POINTS FAIBLES
+  ──────────────
+  • Longueur insuffisante (9 caractères) : 12 caractères minimum recommandés.
+  • Contient un mot du dictionnaire, testé en priorité lors des attaques.
+  • Contient une date ou une année, souvent liée à une information personnelle.
+
+  TEMPS ESTIMÉ POUR LE CASSER
+  ───────────────────────────
+  En ligne, site protégé ............................. 90 ans
+  En ligne, sans protection .......................... 9 jours
+  Hors ligne, hachage lent (bcrypt) .................. 13 minutes
+  Hors ligne, hachage rapide (MD5, SHA-1) ............ instantané
 ```
 
 Les durées sont des ordres de grandeur, pas des valeurs exactes. Elles montrent surtout l'écart énorme entre un mot de passe « qui a l'air compliqué » et une vraie phrase de passe.
@@ -85,14 +92,27 @@ python -m verificateur --hors-ligne audit export.csv
 Sur l'export d'exemple :
 
 ```
-6 comptes analysés.
-  2 mot(s) de passe trouvé(s) dans des fuites
-  4 mot(s) de passe faible(s)
-  2 compte(s) avec un mot de passe réutilisé
+  SYNTHÈSE
+  ────────
+  Compromis (fuites)            3
+  Faibles                       4
+  Réutilisés                    2
+  Conformes                     2
 
-[URGENT     ] Messagerie (moi@example.com) : vu ... fois dans des fuites ; aussi utilisé sur Banque
-[URGENT     ] Banque (moi.banque) : vu ... fois dans des fuites ; aussi utilisé sur Messagerie
-...
+  DÉTAIL PAR COMPTE, PAR ORDRE DE PRIORITÉ
+  ────────────────────────────────────────
+  PRIORITÉ    COMPTE              IDENTIFIANT         CONSTATS
+  CRITIQUE    Forum musique       pseudo42            compromis (… occ.) · très faible
+  CRITIQUE    Banque              moi.banque          compromis (… occ.) · très faible · réutilisé : Messagerie
+  CRITIQUE    Messagerie          moi@example.com     compromis (… occ.) · très faible · réutilisé : Banque
+  À CORRIGER  Réseau social       pseudo42            faible
+
+  PLAN D'ACTION
+  ─────────────
+  1. Remplacer en priorité les mots de passe classés CRITIQUE, en commençant par la
+     messagerie, qui permet de réinitialiser les autres comptes.
+  2. Attribuer un mot de passe unique à chaque service.
+  ...
 ```
 
 L'audit repère tout seul les colonnes, quel que soit le logiciel qui a fait l'export. Il ne demande chaque préfixe qu'une seule fois, et n'affiche **jamais** les mots de passe. N'oublie pas de supprimer le fichier d'export à la fin : il contient tout en clair.
