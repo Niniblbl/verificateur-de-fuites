@@ -1,0 +1,5 @@
+__pycache__/
+.pytest_cache/
+# Ne jamais versionner un vrai export de mots de passe
+*.csv
+!exemples/export_exemple.csv
